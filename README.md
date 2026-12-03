@@ -7,7 +7,7 @@
 - **Who it is for:** teams running AlphaEvolve-style search or RL with code-based rewards, and maintainers of public problem sets and scorers.
 - **Tested on:** 89 public scoring functions from Google DeepMind's AlphaEvolve repositories, OpenEvolve, CodeEvolve, ShinkaEvolve and Google Cloud's AlphaEvolve samples, plus 13 scorer bugs that were already publicly reported. It caught 11 of the 13, and a second checker that shares no code with the first agreed on 76 of 76 findings.
 
-Part of [The Consilience](https://theconsilience.io), a verification layer for AI-for-science. All public repos: [github.com/Anuja-Khatri](https://github.com/Anuja-Khatri).
+Part of [The Consilience](https://theconsilience.io), an independent research program on cross-field scientific discovery. All public repos: [github.com/Anuja-Khatri](https://github.com/Anuja-Khatri).
 
 > **Method and code.** The contracts, the scorers and reference solutions, the
 > runner, the independent second-way checker, the stress harness and the
@@ -17,8 +17,8 @@ Part of [The Consilience](https://theconsilience.io), a verification layer for A
 
 These are public benchmarks and studies for the checks in the Consilience
 engine. Each one has a protocol committed before any run, labels or targets
-taken from cited sources, an independent second-way check, and receipts a
-verifier re-checks. Limits come first in every results file.
+taken from cited sources, an independent second-way check, and receipts
+anyone can re-check. Limits come first in every results file.
 
 | Folder | What it asks | Status |
 |---|---|---|

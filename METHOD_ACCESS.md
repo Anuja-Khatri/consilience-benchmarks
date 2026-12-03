@@ -17,7 +17,7 @@ collaborators on request.
 - the contract-authoring guide (`evaluator-stress/CONTRACT_AUTHORING.md`);
 - the labelled bug set with its match rules (`evaluator-stress/LABELS.yaml`);
 - the machine-readable receipts and results, which embed the full contract
-  specification and the harness's internal gate and budget fields
+  specification and the harness's internal budget fields
   (`evaluator-stress/results/receipts/`, `results/extra/`, `results.json`,
   `per_evaluator.csv`, the run-2 files, `independent_check.json`);
 - the tests, the example notebooks and the dependency pins;
