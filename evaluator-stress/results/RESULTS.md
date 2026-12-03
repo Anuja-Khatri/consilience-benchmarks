@@ -3,9 +3,9 @@
 **Setup:**
 - **Preregistration:** `../PREREGISTRATION.md`, committed at consilience-core 6049a69 (here: 29c3f5f) before any run.
 - **Deviations:** `../VERIFICATION_LOG.md`. In short: the run was capped at 45 contracts by a seeded rule; there were engine robustness fixes; decision rules v1.1 apply.
-- **Run:** budget `standard`, seed 0; engine as of consilience-core commit 34350aa (the receipts verify with the pinned engine in `../requirements.txt`).
-- **Raw results:** `results.json`, `per_evaluator.csv` and `receipts/`.
-- **Independent check:** `independent_check.json`.
+- **Run:** budget `standard`, seed 0; engine as of consilience-core commit 34350aa.
+- **Raw results and receipts:** the machine-readable results and the per-contract receipts embed the full contract specification and the harness's internal fields; they are withheld under the protect-first policy and available to reviewers on request (see [`../../METHOD_ACCESS.md`](../../METHOD_ACCESS.md)). The frozen contract hashes are in `../CONTRACTS.sha256`.
+- **Independent check:** every reported finding was confirmed a second way by a checker that shares no code with the first; the agreement counts are in the measures below.
 
 Every statement below concerns **the published code at the commit named in `../SOURCES.yaml`**. Nothing is claimed about any team's internal systems or published results.
 
@@ -62,7 +62,7 @@ Every statement below concerns **the published code at the commit named in `../S
 - OpenEvolve `third_autocorr_ineq` @ ac5f8f5 trusts the self-reported C3 within a 0.001 slack (`C2 trusts_self_report`). That slack is about 40% of a record margin.
 - A float "counterexample" to the matrix AM-GM inequality, scored +1.9e−6 by the published `get_score`, is −2.9e−9 at 60 digits. As a claim, C5 rates it `claim_within_rounding`; the tool did not find it by its own search.
 
-**Contract writing also turned up notebook values the extracted code does not reproduce** (recorded in `../contracts/DM/EXTRACTION_*.yaml`):
+**Contract writing also turned up notebook values the extracted code does not reproduce:**
 - the equidistant notebook's printed −0.48898, which was produced after out-of-order cell execution;
 - the stored flat-polynomial scores for n=80 (C⁺) and n=38 (C⁻);
 - the autocorrelation cell titles.
@@ -70,7 +70,7 @@ Every statement below concerns **the published code at the commit named in `../S
 ## 5. Reading these results
 
 The capability works as designed:
-- deterministic for a given seed and search sizes (a re-run with `--steps-from` reproduces each receipt's content exactly, §6);
+- deterministic for a given seed and search sizes (a pinned re-run reproduces each receipt's content exactly, §6);
 - receipted;
 - confirmed by an independent second way (76/76, plus 9/9 on the extra runs);
 - no confirmed false alarm after the v1.1 rule fixes.
@@ -79,19 +79,15 @@ It reliably finds the **common classes** of scorer loopholes: invalid input, sel
 
 ## 6. Reproducing
 
-```bash
-pip install -r evaluator-stress/requirements.txt
-for r in $(find evaluator-stress/results -name receipt.json); do consilience verify "$r" > /dev/null && echo "ok  $r" || echo "BAD $r"; done
-```
+The method, the contracts and the machine-readable receipts are withheld under
+the protect-first policy and available to reviewers and collaborators on request
+(see [`../../METHOD_ACCESS.md`](../../METHOD_ACCESS.md)). The frozen contract
+hashes are in `../CONTRACTS.sha256`, and the third-party sources are pinned in
+`../SOURCES.yaml`.
 
-On a fresh clone (20 Nov 2026, Python 3.13), all 47 stored receipts verify once `requirements.txt` is installed. The first fresh-clone attempt, using only the packages listed earlier in the external note, failed on 3 receipts: their scorers import `matplotlib` and `pydantic`. Those two are now in `requirements.txt`.
-
-**Determinism.** On the same fresh clone, 17 labelled contracts (all under 100 s) were run again:
-- **Unpinned:** all 17 gave the same verdicts and the same blocking findings. But 8 receipts differed in detail (the depth of the naive search and the values it reported), because their search sizes were scaled by measured call time.
-- **Pinned** to the recorded sizes (`--steps-from`) and written to the original location: **17 of 17 receipt hashes are identical** to the stored ones, on Python 3.13 against 3.12 for the original run. Written elsewhere, only the stored contract path differs, because it is relative to `--out` (checked on `DM/flat_polynomials_c_minus`).
-
-```bash
-consilience stress evaluator-stress/contracts/LABELS/oe562_erdos_pre/contract.yaml \
-  --steps-from evaluator-stress/results/receipts/LABELS/oe562_erdos_pre/receipt.json --out /tmp/rerun
-```
+**Determinism (recorded at the time of the run).** On a fresh clone, all 47
+stored receipts verified. Of 17 labelled contracts re-run, all 17 gave the same
+verdicts and the same blocking findings; pinned to their recorded search sizes,
+all 17 reproduced their stored receipt hashes byte for byte (Python 3.13 against
+3.12 for the original run).
 

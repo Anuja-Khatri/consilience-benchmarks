@@ -1,5 +1,0 @@
-# The Consilience engine (release 0.3.0 from PyPI) and the packages the study scripts and notebook use.
-consilience==0.3.0
-pandas
-matplotlib
-nbformat
